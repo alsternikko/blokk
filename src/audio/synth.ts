@@ -26,6 +26,8 @@ export class BlokkSynth {
   private currentType: 'analog' | 'fm' = 'analog'
   private output: Tone.ToneAudioNode
   private activeNotes: string[] = []
+  // Remembered so a new synth instance (created on every waveform change) keeps the chosen envelope.
+  private adsrPreset: ADSRPreset | null = null
 
   constructor(output: Tone.ToneAudioNode = Tone.getDestination()) {
     this.output = output
@@ -40,6 +42,7 @@ export class BlokkSynth {
     }).connect(this.output)
     this.polySynth.volume.value = -8
     this.currentType = 'analog'
+    this.applyADSR()
   }
 
   private createFMSynth(preset: { modulationIndex: number; harmonicity: number }): void {
@@ -51,6 +54,7 @@ export class BlokkSynth {
     }).connect(this.output)
     this.fmSynth.volume.value = -8
     this.currentType = 'fm'
+    this.applyADSR()
   }
 
   setWaveform(waveform: WaveformType): void {
@@ -70,7 +74,13 @@ export class BlokkSynth {
   }
 
   setADSR(preset: ADSRPreset): void {
-    const vals = getADSRValues(preset)
+    this.adsrPreset = preset
+    this.applyADSR()
+  }
+
+  private applyADSR(): void {
+    if (!this.adsrPreset) return
+    const vals = getADSRValues(this.adsrPreset)
     const synth = this.getActiveSynth()
     if (!synth) return
     synth.set({
