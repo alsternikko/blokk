@@ -29,7 +29,7 @@ function buildSequence(notes: number[], pattern: ArpPattern): number[] {
       return [...sorted, ...down]
     }
     case 'RANDOM':
-      return sorted.map((_, i, arr) => arr[Math.floor(Math.random() * arr.length)])
+      return sorted.map((_, _i, arr) => arr[Math.floor(Math.random() * arr.length)])
     case 'FINGERPICK': {
       if (sorted.length < 3) return sorted
       const [root, ...upper] = sorted

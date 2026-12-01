@@ -1,11 +1,10 @@
 import { useEffect } from 'react'
 import { useBlokkStore } from '../store/useBlokkStore'
 import { savePreset, loadPreset } from '../store/presets'
-import type { ChordButtonIndex, JoystickDirection, Inversion } from '../types/music'
+import type { ChordButtonIndex, JoystickDirection } from '../types/music'
 import { KEYS, INVERSIONS } from '../types/music'
 import { WAVEFORM_TYPES } from '../types/audio'
 import type { Mode } from '../types/music'
-import { sendChordOn, sendChordOff } from '../audio/midiOut'
 
 const KEY_TO_CHORD: Record<string, ChordButtonIndex> = {
   '1': 1, '2': 2, '3': 3, '4': 4, '5': 5, '6': 6, '7': 7,

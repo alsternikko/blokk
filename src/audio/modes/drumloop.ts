@@ -1,8 +1,8 @@
 import * as Tone from 'tone'
 import type { BlokkSynth } from '../synth'
 import type { DrumSynthEngine } from '../drumSynth'
-import { getDrumPattern, PATTERN_NAMES } from '../../logic/drumPatterns'
-import type { PatternName, DrumPattern } from '../../logic/drumPatterns'
+import { getDrumPattern } from '../../logic/drumPatterns'
+import type { PatternName } from '../../logic/drumPatterns'
 
 type DrumVoice = 'kick' | 'snare' | 'hihat' | 'tom' | 'ride' | 'perc1' | 'perc2'
 

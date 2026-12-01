@@ -92,7 +92,6 @@ export class ChordHiroMode {
       if (!this.state.playing || !this.song) return
 
       const elapsed = performance.now() - this.startTime
-      const beatDuration = (60 / this.song.bpm) * 1000
       const notes = this.song.notes
 
       // Auto-miss notes that passed timing window

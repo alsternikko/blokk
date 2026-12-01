@@ -1,3 +1,4 @@
+import type { JSX } from 'react'
 import styles from './LeftPanel.module.css'
 
 export function SpeakerGrille() {

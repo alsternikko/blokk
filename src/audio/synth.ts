@@ -35,7 +35,6 @@ export class BlokkSynth {
   private createAnalogSynth(waveform: ToneOscType): void {
     this.dispose()
     this.polySynth = new Tone.PolySynth(Tone.Synth, {
-      maxPolyphony: 12,
       oscillator: { type: waveform },
       envelope: { attack: 0.02, decay: 0.1, sustain: 0.9, release: 0.5 },
     }).connect(this.output)
@@ -46,7 +45,6 @@ export class BlokkSynth {
   private createFMSynth(preset: { modulationIndex: number; harmonicity: number }): void {
     this.dispose()
     this.fmSynth = new Tone.PolySynth(Tone.FMSynth, {
-      maxPolyphony: 12,
       modulationIndex: preset.modulationIndex,
       harmonicity: preset.harmonicity,
       envelope: { attack: 0.02, decay: 0.2, sustain: 0.8, release: 0.5 },

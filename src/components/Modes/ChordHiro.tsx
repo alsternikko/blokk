@@ -7,7 +7,7 @@ export function ChordHiro() {
 
   if (mode !== 'CHORDHIRO' || !chState) return null
 
-  const { playing, countdown, score, combo, currentNoteIndex, results, songIndex } = chState
+  const { playing, countdown, score, combo, currentNoteIndex, results } = chState
   const lastResult = results.length > 0 ? results[results.length - 1] : null
 
   return (

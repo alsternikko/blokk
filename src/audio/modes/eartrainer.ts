@@ -1,4 +1,3 @@
-import * as Tone from 'tone'
 import type { BlokkSynth } from '../synth'
 import type { ChordButtonIndex, Key, ScaleName } from '../../types/music'
 import { getDiatonicChord } from '../../logic/diatonic'

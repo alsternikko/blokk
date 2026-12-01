@@ -88,12 +88,9 @@ export class DrumSynthEngine {
   private tomSynth: Tone.MembraneSynth
   private percSynth1: Tone.MembraneSynth
   private percSynth2: Tone.MetalSynth
-  private output: Tone.ToneAudioNode
   private currentKit: DrumKit = 'TIGHTKIT'
 
   constructor(output: Tone.ToneAudioNode = Tone.getDestination()) {
-    this.output = output
-
     this.kickSynth = new Tone.MembraneSynth({
       pitchDecay: 0.05, octaves: 6, oscillator: { type: 'sine' },
       envelope: { attack: 0.001, decay: 0.3, sustain: 0, release: 0.1 },
@@ -112,7 +109,7 @@ export class DrumSynthEngine {
     }).connect(output)
 
     this.metalSynth = new Tone.MetalSynth({
-      frequency: 800, envelope: { attack: 0.001, decay: 0.04, release: 0.01 },
+      envelope: { attack: 0.001, decay: 0.04, release: 0.01 },
       harmonicity: 5.1, modulationIndex: 32, resonance: 4000, octaves: 1.5, volume: -10,
     }).connect(output)
 
@@ -129,7 +126,7 @@ export class DrumSynthEngine {
     }).connect(output)
 
     this.percSynth2 = new Tone.MetalSynth({
-      frequency: 450, envelope: { attack: 0.001, decay: 0.06, release: 0.01 },
+      envelope: { attack: 0.001, decay: 0.06, release: 0.01 },
       harmonicity: 3, modulationIndex: 16, resonance: 3000, octaves: 1, volume: -8,
     }).connect(output)
 
@@ -153,15 +150,15 @@ export class DrumSynthEngine {
       envelope: { decay: p.snare.decay },
       volume: p.snare.volume,
     })
+    this.metalSynth.frequency.value = p.hihat.freq
     this.metalSynth.set({
-      frequency: p.hihat.freq,
       envelope: { decay: p.hihat.decay },
       volume: p.hihat.volume,
     })
     this.tomSynth.set({ envelope: { decay: p.tom.decay }, volume: p.tom.volume })
     this.percSynth1.set({ envelope: { decay: p.perc1.decay }, volume: p.perc1.volume })
+    this.percSynth2.frequency.value = p.perc2.freq
     this.percSynth2.set({
-      frequency: p.perc2.freq,
       envelope: { decay: p.perc2.decay },
       volume: p.perc2.volume,
     })

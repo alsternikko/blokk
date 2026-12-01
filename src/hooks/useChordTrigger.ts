@@ -21,7 +21,7 @@ import type { EffectChain } from '../audio/effects'
 import { ModeEngine } from '../audio/modes'
 import { setBPM, delayRateToSeconds } from '../audio/transport'
 import { PATTERN_NAMES } from '../logic/drumPatterns'
-import { sendChordOn, sendChordOff } from '../audio/midiOut'
+import { sendChordOn } from '../audio/midiOut'
 
 export function useChordTrigger() {
   const synthRef = useRef<BlokkSynth | null>(null)

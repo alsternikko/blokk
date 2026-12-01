@@ -18,7 +18,6 @@ export class SequencerMode {
   private recording: boolean = false
   private playing: boolean = false
   private sequence: Tone.Sequence | null = null
-  private synth: BlokkSynth | null = null
 
   private onPositionChange: ((pos: number) => void) | null = null
   private onPlayingChange: ((playing: boolean) => void) | null = null
@@ -96,7 +95,6 @@ export class SequencerMode {
   startPlayback(synth: BlokkSynth): void {
     if (this.steps.length === 0) return
     this.stopPlayback()
-    this.synth = synth
     this.playing = true
 
     const stepIndices = Array.from({ length: this.steps.length }, (_, i) => i)
@@ -134,7 +132,6 @@ export class SequencerMode {
       this.sequence = null
     }
     this.playing = false
-    this.synth = null
     this.onPlayingChange?.(false)
   }
 
@@ -160,7 +157,7 @@ export class SequencerMode {
     // No sustain release needed
   }
 
-  stop(synth?: BlokkSynth): void {
+  stop(_synth?: BlokkSynth): void {
     this.stopPlayback()
     this.recording = false
   }

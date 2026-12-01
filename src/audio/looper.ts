@@ -151,7 +151,7 @@ export class LooperEngine {
 
     const part = new Tone.Part((time, value) => {
       replayCallback({ ...value, time })
-    }, partEvents.map((evt) => [evt.time, evt]))
+    }, partEvents.map((evt): [number, typeof evt] => [evt.time, evt]))
 
     part.loop = true
     part.loopEnd = track.loopDuration

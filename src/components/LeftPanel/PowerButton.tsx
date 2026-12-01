@@ -1,4 +1,4 @@
-import { useCallback, useRef } from 'react'
+import { useCallback, useState } from 'react'
 import { initAudio } from '../../audio/engine'
 import { useBlokkStore } from '../../store/useBlokkStore'
 import styles from './PowerButton.module.css'
@@ -6,23 +6,21 @@ import styles from './PowerButton.module.css'
 export function PowerButton() {
   const poweredOn = useBlokkStore((s) => s.audioUnlocked)
   const setPoweredOn = useBlokkStore((s) => s.setAudioUnlocked)
-  const hasEverPoweredOn = useRef(false)
-
-  if (poweredOn && !hasEverPoweredOn.current) {
-    hasEverPoweredOn.current = true
-  }
+  // The pulse only shows until the device has been switched on once; it never comes back.
+  const [hasEverPoweredOn, setHasEverPoweredOn] = useState(false)
 
   const handleToggle = useCallback(async () => {
     if (!poweredOn) {
       await initAudio()
       setPoweredOn(true)
+      setHasEverPoweredOn(true)
     } else {
       useBlokkStore.getState().setActiveChordButton(null)
       setPoweredOn(false)
     }
   }, [poweredOn, setPoweredOn])
 
-  const showPulse = !poweredOn && !hasEverPoweredOn.current
+  const showPulse = !poweredOn && !hasEverPoweredOn
 
   const btnClass = [
     styles.powerButton,

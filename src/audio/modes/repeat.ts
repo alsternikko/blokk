@@ -17,7 +17,6 @@ const RATE_TO_NOTATION: Record<RhythmRate, string> = {
 export class RepeatMode {
   private rate: RhythmRate = '1/8'
   private loopEvent: Tone.Loop | null = null
-  private currentNotes: string[] = []
 
   setRate(r: RhythmRate): void { this.rate = r }
   getRate(): RhythmRate { return this.rate }
@@ -26,7 +25,6 @@ export class RepeatMode {
     this.stop()
 
     const noteNames = notes.map(midiToNoteName)
-    this.currentNotes = noteNames
     const notation = RATE_TO_NOTATION[this.rate]
 
     const activeSynth = synth.getActiveSynth()
@@ -53,6 +51,5 @@ export class RepeatMode {
       this.loopEvent.dispose()
       this.loopEvent = null
     }
-    this.currentNotes = []
   }
 }
