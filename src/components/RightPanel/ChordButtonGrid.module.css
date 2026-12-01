@@ -11,9 +11,13 @@
     inset 0 -1px 0 var(--inset-bottom);
 }
 
+/* grid-auto-rows: min-content keeps WebKit from sizing the rows taller than
+   the aspect-ratio buttons on first layout (seen in the iOS app after a fresh
+   install: 158px rows around 134px buttons, pushing the device off-screen). */
 .chordRow1 {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: min-content;
   gap: 5px;
 }
 
@@ -24,6 +28,7 @@
 .chordRow2 {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: min-content;
   gap: 5px;
 }
 

@@ -39,6 +39,10 @@
 .nativeFrame {
   width: 100%;
   max-width: 100%;
+  /* Fill the screen height so the chassis runs edge to edge; the device sits centered. */
+  height: 100%;
+  display: flex;
+  align-items: center;
   border-radius: 0;
   border: none;
   box-shadow: none;
