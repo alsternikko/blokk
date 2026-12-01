@@ -40,6 +40,18 @@ export function useKeyboardInput(
       const store = useBlokkStore.getState()
       if (!store.audioUnlocked) return
 
+      // Presets: Shift+1/2 = save P1/P2, Alt+1/2 = load P1/P2. Matched on the physical
+      // key (e.code) because e.key depends on layout and modifiers: Shift+2 is '"' on a
+      // Swedish keyboard and Alt+1 is '¡' or '©' on a Mac. Checked before the chord keys
+      // so Alt+1 does not play chord 1.
+      if ((e.shiftKey || e.altKey) && (e.code === 'Digit1' || e.code === 'Digit2')) {
+        e.preventDefault()
+        const slot: 0 | 1 = e.code === 'Digit1' ? 0 : 1
+        if (e.altKey) loadPreset(slot)
+        else savePreset(slot)
+        return
+      }
+
       const chordBtn = KEY_TO_CHORD[e.key]
       if (chordBtn) {
         heldChords.add(chordBtn)
@@ -192,12 +204,6 @@ export function useKeyboardInput(
         store.setChordButtonOctave(btn, store.chordButtons[btn].octaveShift + 1)
         return
       }
-
-      // Presets: Shift+1 = save P1, Shift+2 = save P2, Alt+1 = load P1, Alt+2 = load P2
-      if (e.key === '!' && e.shiftKey) { savePreset(0); return }
-      if (e.key === '@' && e.shiftKey) { savePreset(1); return }
-      if (e.altKey && e.key === '1') { loadPreset(0); return }
-      if (e.altKey && e.key === '2') { loadPreset(1); return }
 
       if (e.key === 'q' || e.key === 'Q') {
         setActiveMenu(activeMenu === 'F1' ? 'NONE' : 'F1')

@@ -1,4 +1,5 @@
 import { useBlokkStore } from './useBlokkStore'
+import type { EffectType } from '../types/audio'
 
 const PRESET_KEY_PREFIX = 'blokk_preset_'
 
@@ -14,6 +15,14 @@ interface PresetData {
   effects: Record<string, { enabled: boolean }>
   delayRate: string
   drumKit: string
+  // Added after the first version. Presets saved before then lack these fields
+  // and keep the current values for them when loaded.
+  arpPattern?: string
+  arpChordMode?: string
+  strumSpeed?: string
+  rhythmRate?: string
+  xyPadX?: number
+  xyPadY?: number
 }
 
 function capturePreset(): PresetData {
@@ -30,6 +39,12 @@ function capturePreset(): PresetData {
     effects: { ...s.effects },
     delayRate: s.delayRate,
     drumKit: s.drumKit,
+    arpPattern: s.arpPattern,
+    arpChordMode: s.arpChordMode,
+    strumSpeed: s.strumSpeed,
+    rhythmRate: s.rhythmRate,
+    xyPadX: s.xyPadX,
+    xyPadY: s.xyPadY,
   }
 }
 
@@ -56,6 +71,28 @@ export function loadPreset(slot: 0 | 1): boolean {
     s.setJoystickMode(data.joystickMode as Parameters<typeof s.setJoystickMode>[0])
     s.setDelayRate(data.delayRate as Parameters<typeof s.setDelayRate>[0])
     s.setDrumKit(data.drumKit as Parameters<typeof s.setDrumKit>[0])
+
+    if (data.arpPattern) s.setArpPattern(data.arpPattern as Parameters<typeof s.setArpPattern>[0])
+    if (data.arpChordMode) s.setArpChordMode(data.arpChordMode as Parameters<typeof s.setArpChordMode>[0])
+    if (data.strumSpeed) s.setStrumSpeed(data.strumSpeed as Parameters<typeof s.setStrumSpeed>[0])
+    if (data.rhythmRate) s.setRhythmRate(data.rhythmRate as Parameters<typeof s.setRhythmRate>[0])
+    if (typeof data.xyPadX === 'number' && typeof data.xyPadY === 'number') {
+      s.setXYPad(data.xyPadX, data.xyPadY)
+    }
+
+    // Effects were saved from the start but never restored.
+    if (data.effects) {
+      const current = useBlokkStore.getState().effects
+      ;(Object.keys(current) as EffectType[]).forEach((effect) => {
+        const saved = data.effects[effect]
+        if (saved && saved.enabled !== current[effect].enabled) {
+          useBlokkStore.getState().toggleEffect(effect)
+        }
+      })
+    }
+
+    // A user preset is not a soundscape, so the OLED should stop showing the last soundscape name.
+    s.setCurrentPresetId(null)
 
     return true
   } catch {
