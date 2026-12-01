@@ -5,6 +5,7 @@ import './index.css'
 import App from './App.tsx'
 
 if (isNativeApp()) {
+  document.body.classList.add('is-native')
   import(/* @vite-ignore */ '@capacitor/status-bar').then(({ StatusBar }) => {
     StatusBar.setOverlaysWebView({ overlay: true })
     StatusBar.hide()

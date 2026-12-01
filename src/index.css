@@ -52,9 +52,21 @@
   --inset-bottom: rgba(255, 255, 255, 0.02);
 }
 
+html, body {
+  height: 100%;
+}
+
 body {
   min-width: 320px;
   min-height: 100vh;
+}
+
+body.is-native {
+  overflow: hidden;
+  overscroll-behavior: none;
+  position: fixed;
+  inset: 0;
+  width: 100%;
 }
 
 button {
