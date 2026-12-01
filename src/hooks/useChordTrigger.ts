@@ -8,15 +8,14 @@ import { BlokkSynth } from '../audio/synth'
 import { DrumSynthEngine } from '../audio/drumSynth'
 import {
   createEffectChain,
-  toggleReverb,
-  toggleDelay,
-  toggleChorus,
   setFilterCutoff,
   setDelayTime,
   setReverbWet,
   setDelayWet,
+  setChorusWet,
   disposeEffectChain,
 } from '../audio/effects'
+import { computeEffectMix } from '../logic/effectMix'
 import type { EffectChain } from '../audio/effects'
 import { ModeEngine } from '../audio/modes'
 import { setBPM, delayRateToSeconds } from '../audio/transport'
@@ -88,41 +87,23 @@ export function useChordTrigger() {
     setBPM(bpm)
   }, [bpm])
 
-  // Effect toggles (binary on/off from menu)
+  // Effect levels: effect buttons, delay rate and XY pad combined in one place,
+  // so the result does not depend on which of them changed last.
   useEffect(() => {
     const chain = effectChainRef.current
     if (!chain) return
-    toggleChorus(chain, effects.CHORUS.enabled)
-    // Reverb/delay/filter are also driven by XY pad; menu toggles only apply
-    // when the pad is at its default position (x=1, y=0).
-    const padMoved = xyPadX < 1 || xyPadY > 0
-    if (!padMoved) {
-      toggleReverb(chain, effects.REVERB.enabled)
-      toggleDelay(chain, effects.DELAY.enabled)
-      setFilterCutoff(chain, effects.FILTER.enabled ? 2000 : 20000)
-    }
-  }, [effects, xyPadX, xyPadY])
+    const mix = computeEffectMix({ effects, delayRate, xyPadX, xyPadY })
+    setFilterCutoff(chain, mix.filterCutoffHz)
+    setReverbWet(chain, mix.reverbWet)
+    setDelayWet(chain, mix.delayWet)
+    setChorusWet(chain, mix.chorusWet)
+  }, [effects, delayRate, xyPadX, xyPadY])
 
-  // XY pad -> continuous filter cutoff + effect space depth
+  // Delay time follows the delay rate
   useEffect(() => {
     const chain = effectChainRef.current
-    if (!chain) return
-    const cutoffHz = 80 * Math.pow(250, xyPadX)
-    setFilterCutoff(chain, cutoffHz)
-    setReverbWet(chain, xyPadY * 0.6)
-    setDelayWet(chain, xyPadY * 0.4)
-  }, [xyPadX, xyPadY])
-
-  // Delay rate
-  useEffect(() => {
-    const chain = effectChainRef.current
-    if (!chain) return
-    if (delayRate === 'OFF') {
-      toggleDelay(chain, false)
-    } else {
-      toggleDelay(chain, true)
-      setDelayTime(chain, delayRateToSeconds(delayRate))
-    }
+    if (!chain || delayRate === 'OFF') return
+    setDelayTime(chain, delayRateToSeconds(delayRate))
   }, [delayRate])
 
   // Mode changes

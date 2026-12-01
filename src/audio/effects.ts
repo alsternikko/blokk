@@ -23,16 +23,9 @@ export function createEffectChain(): EffectChain {
   return { input, reverb, delay, chorus, filter, output }
 }
 
-export function toggleReverb(chain: EffectChain, enabled: boolean): void {
-  chain.reverb.wet.value = enabled ? 0.4 : 0
-}
-
-export function toggleDelay(chain: EffectChain, enabled: boolean): void {
-  chain.delay.wet.value = enabled ? 0.3 : 0
-}
-
-export function toggleChorus(chain: EffectChain, enabled: boolean): void {
-  chain.chorus.wet.value = enabled ? 0.5 : 0
+// Button levels and how they combine with the XY pad are decided in logic/effectMix.ts.
+export function setChorusWet(chain: EffectChain, wet: number): void {
+  chain.chorus.wet.value = Math.max(0, Math.min(1, wet))
 }
 
 export function setFilterCutoff(chain: EffectChain, frequency: number): void {
